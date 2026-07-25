@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#fff2f6">
+
+  <title>August 1 💗</title>
+
+  <style>
+    :root {
+      --cream: #fffaf8;
+      --light-pink: #ffe4ed;
+      --pink: #ee789f;
+      --rose: #d44979;
+      --deep-rose: #8c3153;
+      --burgundy: #512234;
+      --muted: #926779;
+      --white: #ffffff;
+    }
+
+    /* ==================================================
+   SCENES 2 AND 3
+   Same layout — only the calendar changes
+================================================== */
+
+.date-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  gap: clamp(35px, 7vw, 90px);
+  padding: clamp(35px, 7vw, 90px);
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 209, 224, 0.65),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #fffaf8,
+      #ffe7ef
+    );
+}
+
+/* The wording remains in the exact same location */
+
+.date-scene-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 690px;
+}
+
+.date-scene-copy .scene-label {
+  margin-bottom: 18px;
+}
+
+.date-scene-copy h2 {
+  font-size: clamp(2.2rem, 6vw, 5rem);
+}
+
+.date-description {
+  max-width: 580px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  line-height: 1.75;
+}
+
+/* Animate the wording only when Scene 2 first appears */
+
+.july-scene .scene-label,
+.july-scene h2,
+.july-scene .date-description {
+  opacity: 0;
+  transform: translateX(-45px);
+}
+
+.july-scene.active .scene-label {
+  animation: dateCopyEnter 0.65s ease 0.2s forwards;
+}
+
+.july-scene.active h2 {
+  animation: dateCopyEnter 0.8s ease 0.38s forwards;
+}
+
+.july-scene.active .date-description {
+  animation: dateCopyEnter 0.75s ease 0.58s forwards;
+}
+
+/*
+  Scene 3 copy is already visible because it should look
+  like the screen never changed.
+*/
+
+.august-scene .scene-label,
+.august-scene h2,
+.august-scene .date-description {
+  opacity: 1;
+  transform: none;
+}
+
+/* Calendar position */
+
+.calendar-stage {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+}
+
+.calendar-flip {
+  width: min(70vw, 330px);
+  aspect-ratio: 0.82;
+  perspective: 1400px;
+}
+
+.calendar-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.july-scene .calendar-inner {
+  opacity: 0;
+  transform: translateX(70px) rotateY(-25deg);
+}
+
+.july-scene.active .calendar-inner {
+  animation: calendarFirstEnter 1s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.45s forwards;
+}
+
+/*
+  When Scene 3 appears, the calendar begins as July 31
+  and flips to reveal August 1.
+*/
+
+.august-scene.active .calendar-inner {
+  animation: calendarDateFlip 1.15s
+    cubic-bezier(0.65, 0, 0.25, 1)
+    0.25s forwards;
+}
+
+.calendar-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 28px;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: 13px 13px 30px 30px;
+  box-shadow: 0 28px 65px rgba(119, 44, 72, 0.2);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.calendar-back {
+  color: var(--white);
+  background:
+    linear-gradient(
+      145deg,
+      var(--pink),
+      var(--rose)
+    );
+  transform: rotateY(180deg);
+}
+
+.calendar-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 54px;
+  background:
+    linear-gradient(
+      135deg,
+      var(--pink),
+      var(--rose)
+    );
+}
+
+.calendar-back .calendar-top {
+  background: rgba(108, 25, 57, 0.28);
+}
+
+.calendar-ring {
+  position: absolute;
+  top: 20px;
+  width: 12px;
+  height: 44px;
+  z-index: 2;
+  background: var(--deep-rose);
+  border-radius: 999px;
+  box-shadow:
+    -70px 0 0 var(--deep-rose),
+    70px 0 0 var(--deep-rose);
+}
+
+.calendar-back .calendar-ring {
+  background: var(--white);
+  box-shadow:
+    -70px 0 0 var(--white),
+    70px 0 0 var(--white);
+}
+
+.calendar-month {
+  margin-top: 45px;
+  color: var(--rose);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.calendar-day {
+  color: var(--burgundy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(6rem, 17vw, 10rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.calendar-caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.calendar-back .calendar-month,
+.calendar-back .calendar-day,
+.calendar-back .calendar-caption {
+  color: var(--white);
+}
+
+/* Girlfriend's Day explanation */
+
+.girlfriends-day-reveal {
+  position: absolute;
+  right: 25px;
+  bottom: clamp(35px, 7vh, 70px);
+  left: 25px;
+  z-index: 5;
+  text-align: center;
+  color: var(--deep-rose);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.august-scene.active .girlfriends-day-reveal {
+  animation: dateReasonReveal 0.75s ease 1.25s forwards;
+}
+
+/* Transitions */
+
+@keyframes dateCopyEnter {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes calendarFirstEnter {
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+@keyframes calendarDateFlip {
+  0% {
+    transform: rotateY(0);
+  }
+
+  45% {
+    transform: rotateY(90deg) scale(0.95);
+  }
+
+  55% {
+    transform: rotateY(100deg) scale(0.95);
+  }
+
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+@keyframes dateReasonReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+  Scene 2 should not slide, fade or peel away.
+  Scene 3 is positioned directly above it.
+*/
+
+.july-scene.exit {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .date-scene {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 28px;
+    padding: 35px 24px 85px;
+    text-align: center;
+  }
+
+  .date-scene-copy {
+    margin: 0 auto;
+  }
+
+  .date-scene-copy h2 {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+  }
+
+  .date-description {
+    margin: 17px auto 0;
+  }
+
+  .calendar-flip {
+    width: min(61vw, 245px);
+  }
+
+  .calendar-face {
+    padding: 20px;
+  }
+
+  .calendar-top {
+    height: 43px;
+  }
+
+  .calendar-ring {
+    top: 14px;
+    height: 36px;
+  }
+
+  .calendar-month {
+    margin-top: 36px;
+  }
+
+  .calendar-day {
+    font-size: clamp(5.5rem, 25vw, 7rem);
+  }
+
+  .girlfriends-day-reveal {
+    bottom: 32px;
+  }
+}
+
+@media (max-height: 720px) and (max-width: 760px) {
+  .date-scene {
+    gap: 17px;
+    padding-top: 23px;
+    padding-bottom: 65px;
+  }
+
+  .date-scene-copy h2 {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
+  .date-description {
+    margin-top: 10px;
+  }
+
+  .calendar-flip {
+    width: min(48vw, 205px);
+  }
+
+  .calendar-day {
+    font-size: 5.2rem;
+  }
+
+  .girlfriends-day-reveal {
+    bottom: 18px;
+    font-size: 0.9rem;
+  }
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      overflow: hidden;
+      color: var(--burgundy);
+      font-family:
+        "Segoe UI",
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+      background: var(--cream);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .story {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          circle at 15% 15%,
+          rgba(255, 199, 219, 0.8),
+          transparent 33%
+        ),
+        radial-gradient(
+          circle at 85% 85%,
+          rgba(245, 165, 194, 0.5),
+          transparent 35%
+        ),
+        linear-gradient(145deg, #fffaf8, #ffe7ef);
+    }
+
+    /* Shared scene */
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .scene.leaving {
+      visibility: visible;
+      pointer-events: none;
+      z-index: 3;
+      animation: sceneFadeOut 0.45s ease forwards;
+    }
+
+    @keyframes sceneFadeOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    .scene.clickable {
+      cursor: pointer;
+    }
+
+    .scene-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      line-height: 1.04;
+    }
+
+    .scene-label {
+      color: var(--rose);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    /* Decorative background */
+
+    .ambient-heart {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.12;
+      animation: ambientFloat 7s ease-in-out infinite;
+    }
+
+    .ambient-heart.one {
+      top: 9%;
+      left: 8%;
+      font-size: 2rem;
+    }
+
+    .ambient-heart.two {
+      top: 17%;
+      right: 8%;
+      font-size: 1.5rem;
+      animation-delay: 1.2s;
+    }
+
+    .ambient-heart.three {
+      bottom: 12%;
+      left: 10%;
+      font-size: 2.4rem;
+      animation-delay: 2.2s;
+    }
+
+    .ambient-heart.four {
+      right: 7%;
+      bottom: 9%;
+      font-size: 1.8rem;
+      animation-delay: 3s;
+    }
+
+    @keyframes ambientFloat {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-6deg);
+      }
+
+      50% {
+        transform: translateY(-18px) rotate(6deg);
+      }
+    }
+
+    /* ==================================================
+       SCENE 1
+    ================================================== */
+
+    .scene-one {
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .scene-one::before {
+      content: "";
+      position: absolute;
+      width: min(72vw, 520px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(212, 73, 121, 0.18);
+      border-radius: 50%;
+      transform: scale(0);
+    }
+
+    .scene-one.active::before {
+      animation: circleExpand 1.4s ease forwards;
+    }
+
+.scene-one-content {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.scene-one-content.hide {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+    .scene-one .scene-label {
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .scene-one.active .scene-label {
+      animation: riseIn 0.75s ease 0.35s forwards;
+    }
+
+    .scene-one h1 {
+      font-size: clamp(3rem, 13vw, 7rem);
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .scene-one.active h1 {
+      animation: greetingReveal 1s cubic-bezier(0.16, 1, 0.3, 1)
+        0.55s forwards;
+    }
+
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(78vw, 580px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .orbit-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      opacity: 0;
+    }
+
+    .scene-one.active .orbit-heart {
+      animation:
+        orbitReveal 0.5s ease forwards,
+        orbitMove 8s linear infinite;
+    }
+
+    .orbit-heart:nth-child(1) {
+      animation-delay: 1.1s, 1.1s;
+    }
+
+    .orbit-heart:nth-child(2) {
+      animation-delay: 1.3s, 1.3s;
+      animation-duration: 0.5s, 10s;
+    }
+
+    .orbit-heart:nth-child(3) {
+      animation-delay: 1.5s, 1.5s;
+      animation-duration: 0.5s, 12s;
+    }
+
+    @keyframes circleExpand {
+      from {
+        opacity: 0;
+        transform: scale(0.2);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes riseIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes greetingReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.7);
+        filter: blur(10px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes orbitReveal {
+      to {
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes orbitMove {
+      from {
+        transform: rotate(0deg) translateX(min(34vw, 250px))
+          rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg) translateX(min(34vw, 250px))
+          rotate(-360deg);
+      }
+    }
+
+    .scene-one.exit {
+      animation: sceneOneExit 0.85s ease forwards;
+    }
+
+    @keyframes sceneOneExit {
+      to {
+        opacity: 0;
+        transform: scale(1.35);
+        filter: blur(18px);
+      }
+    }
+
+    /* ==================================================
+       SCENE 2
+    ================================================== */
+
+    .scene-two {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
+      padding: clamp(30px, 7vw, 90px);
+    }
+
+    .scene-two::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 43%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.27);
+      clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%);
+      transform: translateX(100%);
+    }
+
+    .scene-two.active::after {
+      animation: sidePanelEnter 1s ease forwards;
+    }
+
+    .scene-two-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+
+    .scene-two .scene-label {
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    .scene-two.active .scene-label {
+      animation: copyEnter 0.7s ease 0.2s forwards;
+    }
+
+    .scene-two h2 {
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+
+    .scene-two.active h2 {
+      animation: copyEnter 0.85s ease 0.4s forwards;
+    }
+
+    .scene-two p {
+      max-width: 580px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      line-height: 1.75;
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    .scene-two.active p {
+      animation: copyEnter 0.8s ease 0.65s forwards;
+    }
+
+    .calendar-stage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    .calendar-page {
+      position: relative;
+      width: min(70vw, 330px);
+      aspect-ratio: 0.82;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 28px;
+      background: white;
+      border-radius: 12px 12px 30px 30px;
+      box-shadow: 0 28px 65px rgba(119, 44, 72, 0.2);
+      opacity: 0;
+      transform: rotateY(-35deg) translateX(80px);
+      transform-style: preserve-3d;
+    }
+
+    .scene-two.active .calendar-page {
+      animation: calendarEnter 1s cubic-bezier(0.16, 1, 0.3, 1)
+        0.55s forwards;
+    }
+
+    .calendar-page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 54px;
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      border-radius: 12px 12px 0 0;
+    }
+
+    .calendar-ring {
+      position: absolute;
+      top: 20px;
+      width: 12px;
+      height: 44px;
+      background: var(--deep-rose);
+      border-radius: 999px;
+      box-shadow:
+        -70px 0 0 var(--deep-rose),
+        70px 0 0 var(--deep-rose);
+    }
+
+    .calendar-month {
+      margin-top: 45px;
+      color: var(--rose);
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .calendar-day {
+      color: var(--burgundy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(6rem, 17vw, 10rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .calendar-caption {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    @keyframes sidePanelEnter {
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes copyEnter {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes calendarEnter {
+      to {
+        opacity: 1;
+        transform: rotateY(0) translateX(0);
+      }
+    }
+
+    .scene-two.exit .scene-two-copy {
+      animation: copyExitLeft 0.75s ease forwards;
+    }
+
+    .scene-two.exit .calendar-page {
+      animation: calendarPeel 0.9s ease forwards;
+    }
+
+    @keyframes copyExitLeft {
+      to {
+        opacity: 0;
+        transform: translateX(-120px);
+      }
+    }
+
+    @keyframes calendarPeel {
+      0% {
+        opacity: 1;
+        transform: rotateX(0) translateY(0);
+        transform-origin: top center;
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotateX(-105deg) translateY(80px);
+        transform-origin: top center;
+      }
+    }
+
+    /* ==================================================
+       SCENE 3
+    ================================================== */
+
+    .scene-three {
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 245, 248, 0.85),
+          rgba(255, 223, 234, 0.85)
+        );
+      clip-path: circle(0% at 50% 50%);
+    }
+
+    .scene-three.active {
+      animation: circularReveal 1s ease forwards;
+    }
+
+    .date-transition-copy {
+      position: absolute;
+      top: clamp(40px, 8vh, 80px);
+      right: 20px;
+      left: 20px;
+      z-index: 4;
+    }
+
+    .date-transition-copy .scene-label {
+      margin-bottom: 12px;
+      opacity: 0;
+    }
+
+    .date-transition-copy h2 {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: clamp(1.8rem, 5vw, 4rem);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .scene-three.active .date-transition-copy .scene-label {
+      animation: riseIn 0.6s ease 0.7s forwards;
+    }
+
+    .scene-three.active .date-transition-copy h2 {
+      animation: riseIn 0.8s ease 0.85s forwards;
+    }
+
+    .date-world {
+      position: relative;
+      width: min(92vw, 1000px);
+      height: 360px;
+      margin-top: 90px;
+    }
+
+    .date-block {
+      position: absolute;
+      top: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(-50%);
+    }
+
+    .date-block .month {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .date-block .day {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(7rem, 24vw, 14rem);
+      font-weight: 700;
+      line-height: 0.9;
+    }
+
+    .july-block {
+      left: 8%;
+      color: var(--muted);
+      opacity: 0;
+      transform: translate(-100px, -50%);
+    }
+
+    .august-block {
+      right: 8%;
+      color: var(--rose);
+      opacity: 0;
+      transform: translate(100px, -50%);
+    }
+
+    .transition-line {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pink), var(--rose));
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+    }
+
+    .transition-line::after {
+      content: "♥";
+      position: absolute;
+      top: 50%;
+      right: -15px;
+      color: var(--rose);
+      font-size: 1.8rem;
+      transform: translateY(-50%);
+    }
+
+    .scene-three.active .july-block {
+      animation:
+        julyArrive 0.8s ease 1.1s forwards,
+        julyShift 0.9s ease 2.2s forwards;
+    }
+
+    .scene-three.active .transition-line {
+      animation: lineGrow 1s ease 1.7s forwards;
+    }
+
+    .scene-three.active .august-block {
+      animation: augustArrive 0.9s ease 2.15s forwards;
+    }
+
+    .transition-reason {
+      position: absolute;
+      right: 20px;
+      bottom: clamp(45px, 8vh, 85px);
+      left: 20px;
+      color: var(--deep-rose);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1rem, 2.7vw, 1.45rem);
+      font-style: italic;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .scene-three.active .transition-reason {
+      animation: riseIn 0.8s ease 3s forwards;
+    }
+
+    @keyframes circularReveal {
+      to {
+        clip-path: circle(150% at 50% 50%);
+      }
+    }
+
+    @keyframes julyArrive {
+      to {
+        opacity: 1;
+        transform: translate(0, -50%);
+      }
+    }
+
+    @keyframes julyShift {
+      to {
+        opacity: 0.4;
+        transform: translate(-25px, -50%) scale(0.85);
+      }
+    }
+
+    @keyframes lineGrow {
+      to {
+        width: 33%;
+      }
+    }
+
+    @keyframes augustArrive {
+      0% {
+        opacity: 0;
+        transform: translate(100px, -50%) scale(0.8);
+      }
+
+      70% {
+        opacity: 1;
+        transform: translate(0, -50%) scale(1.08);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate(0, -50%) scale(1);
+      }
+    }
+
+    .scene-three.exit {
+      animation: diagonalWipeExit 0.85s ease forwards;
+    }
+
+    @keyframes diagonalWipeExit {
+      to {
+        clip-path: polygon(100% 0, 100% 0, 0 100%, 0 100%);
+      }
+    }
+
+    /* ==================================================
+       SCENE 4
+    ================================================== */
+
+    .scene-four {
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.78),
+          transparent 60%
+        );
+      clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    }
+
+    .scene-four.active {
+      animation: curtainRise 0.9s ease forwards;
+    }
+
+    .question-layout {
+      width: min(100%, 900px);
+    }
+
+    .question-layout .scene-label {
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .question-layout h2 {
+      max-width: 750px;
+      margin: 0 auto;
+      font-size: clamp(2.4rem, 8vw, 5.7rem);
+      opacity: 0;
+      transform: translateY(35px);
+    }
+
+    .scene-four.active .scene-label {
+      animation: riseIn 0.7s ease 0.5s forwards;
+    }
+
+    .scene-four.active h2 {
+      animation: riseIn 0.85s ease 0.65s forwards;
+    }
+
+    .choice-row {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 48px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .scene-four.active .choice-row {
+      animation: riseIn 0.8s ease 0.9s forwards;
+    }
+
+    .choice-button {
+      min-height: 56px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 800;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .accept-button {
+      color: white;
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      border: none;
+      box-shadow: 0 15px 30px rgba(207, 70, 119, 0.27);
+    }
+
+    .accept-button:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 19px 34px rgba(207, 70, 119, 0.34);
+    }
+
+    .mystery-button {
+      color: var(--deep-rose);
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(212, 73, 121, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .mystery-button:hover {
+      background: rgba(255, 255, 255, 0.82);
+      transform: translateY(-3px);
+    }
+
+    .secret-message {
+      min-height: 32px;
+      margin-top: 26px;
+      color: var(--rose);
+      font-size: 1rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+    }
+
+    .secret-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes curtainRise {
+      to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      }
+    }
+
+    .scene-four.exit {
+      animation: heartZoomExit 0.9s ease forwards;
+    }
+
+    @keyframes heartZoomExit {
+      to {
+        opacity: 0;
+        transform: scale(1.3);
+        filter: blur(15px);
+      }
+    }
+
+    /* ==================================================
+       SCENE 5
+    ================================================== */
+
+    .scene-five {
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.93),
+          rgba(255, 218, 231, 0.72) 50%,
+          rgba(239, 122, 160, 0.45) 100%
+        );
+      opacity: 0;
+      transform: scale(0.65);
+    }
+
+    .scene-five.active {
+      animation: finalSceneReveal 1s cubic-bezier(0.16, 1, 0.3, 1)
+        forwards;
+    }
+
+    .final-layout {
+      position: relative;
+      z-index: 3;
+    }
+
+    .final-heart {
+      display: inline-block;
+      font-size: clamp(4rem, 16vw, 8rem);
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    .scene-five.active .final-heart {
+      animation:
+        heartBurst 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards,
+        heartbeat 1.2s ease-in-out 1.2s infinite;
+    }
+
+    .final-layout .scene-label {
+      margin-top: 6px;
+      opacity: 0;
+    }
+
+    .scene-five.active .scene-label {
+      animation: riseIn 0.6s ease 0.8s forwards;
+    }
+
+    .final-layout h1 {
+      margin-top: 13px;
+      font-size: clamp(3.2rem, 13vw, 7rem);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .scene-five.active h1 {
+      animation: riseIn 0.8s ease 0.95s forwards;
+    }
+
+    .final-layout p {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.8vw, 1.3rem);
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .scene-five.active p {
+      animation: riseIn 0.8s ease 1.15s forwards;
+    }
+
+    .light-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(75vw, 600px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(212, 73, 121, 0.25);
+      border-radius: 50%;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.2);
+    }
+
+    .scene-five.active .light-ring {
+      animation: ringExpand 1.5s ease 0.3s forwards;
+    }
+
+    @keyframes finalSceneReveal {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes heartBurst {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-20deg);
+      }
+
+      70% {
+        opacity: 1;
+        transform: scale(1.2) rotate(5deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.13);
+      }
+    }
+
+    @keyframes ringExpand {
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* Confetti */
+
+    .confetti {
+      position: fixed;
+      z-index: 30;
+      top: -30px;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      from {
+        opacity: 1;
+        transform: translateY(-30px) rotate(0deg);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    /* Mobile */
+
+    @media (max-width: 760px) {
+      .scene-two {
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 28px;
+        padding: 35px 24px;
+        text-align: center;
+      }
+
+      .scene-two-copy {
+        margin: 0 auto;
+      }
+
+      .scene-two::after {
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        height: 48%;
+        clip-path: polygon(0 25%, 100% 0, 100% 100%, 0 100%);
+      }
+
+      .calendar-page {
+        width: min(62vw, 245px);
+        padding: 20px;
+      }
+
+      .calendar-page::before {
+        height: 43px;
+      }
+
+      .calendar-ring {
+        top: 14px;
+        height: 36px;
+      }
+
+      .calendar-month {
+        margin-top: 36px;
+      }
+
+      .date-world {
+        height: 330px;
+        margin-top: 95px;
+      }
+
+      .july-block {
+        left: 2%;
+      }
+
+      .august-block {
+        right: 2%;
+      }
+
+      .transition-line {
+        top: 66%;
+      }
+
+      .scene-three.active .transition-line {
+        animation-name: mobileLineGrow;
+      }
+
+      .choice-row {
+        flex-direction: column;
+        align-items: center;
+        width: min(100%, 330px);
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .choice-button {
+        width: 100%;
+      }
+    }
+
+    @keyframes mobileLineGrow {
+      to {
+        width: 24%;
+      }
+    }
+
+    @media (max-width: 470px) {
+      .date-transition-copy {
+        top: 42px;
+      }
+
+      .date-world {
+        height: 300px;
+        margin-top: 95px;
+      }
+
+      .date-block .day {
+        font-size: clamp(6.3rem, 30vw, 8rem);
+      }
+
+      .transition-reason {
+        bottom: 48px;
+      }
+
+      .scene-two p {
+        margin-top: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="story">
+    <span class="ambient-heart one">💗</span>
+    <span class="ambient-heart two">💕</span>
+    <span class="ambient-heart three">💖</span>
+    <span class="ambient-heart four">🌷</span>
+
+    <!-- Scene 1 -->
+    <section
+      class="scene scene-one active clickable"
+      data-scene="0"
+    >
+      <div class="orbit">
+        <span class="orbit-heart">💗</span>
+        <span class="orbit-heart">💕</span>
+        <span class="orbit-heart">✨</span>
+      </div>
+
+      <div class="scene-one-content">
+        <p class="scene-label">
+        </p>
+
+        <h1 class="scene-title">
+          Naimbag nga rabii, Bebii! 
+        </h1>
+      </div>
+    </section>
+
+  <!-- Scene 2: July 31 -->
+<section
+  class="scene date-scene july-scene clickable"
+  data-scene="1"
+>
+  <div class="date-scene-copy">
+    <p class="scene-label">
+    </p>
+
+    <h2 class="scene-title">
+      Every end of the month ang monthsary natin.
+    </h2>
+
+    <p class="date-description">
+
+    </p>
+  </div>
+
+  <div class="calendar-stage">
+    <div class="calendar-flip">
+      <div class="calendar-inner">
+        <div class="calendar-face calendar-front">
+          <span class="calendar-top"></span>
+          <span class="calendar-ring"></span>
+
+          <span class="calendar-month">
+            July
+          </span>
+
+          <span class="calendar-day">
+            31
+          </span>
+
+          <span class="calendar-caption">
+            Our actual monthsary
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scene 3: Calendar changes to August 1 -->
+<section
+  class="scene date-scene august-scene clickable"
+  data-scene="2"
+>
+  <div class="date-scene-copy">
+    <p class="scene-label">
+      
+    </p>
+
+    <h2 class="scene-title">
+      but this time, I want to celebrate it with you on a Saturday.
+    </h2>
+
+    <p class="date-description">
+
+    </p>
+  </div>
+
+  <div class="calendar-stage">
+    <div class="calendar-flip">
+      <div class="calendar-inner">
+        <!-- Starts as July 31 -->
+        <div class="calendar-face calendar-front">
+          <span class="calendar-top"></span>
+          <span class="calendar-ring"></span>
+
+          <span class="calendar-month">
+            July
+          </span>
+
+          <span class="calendar-day">
+            31
+          </span>
+
+          <span class="calendar-caption">
+            Our actual monthsary
+          </span>
+        </div>
+
+        <!-- Flips into August 1 -->
+        <div class="calendar-face calendar-back">
+          <span class="calendar-top"></span>
+          <span class="calendar-ring"></span>
+
+          <span class="calendar-month">
+            August
+          </span>
+
+          <span class="calendar-day">
+            01
+          </span>
+
+          <span class="calendar-caption">
+            Our celebration
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="girlfriends-day-reveal">
+    and it's Girlfriend’s Day!!
+  </h1>
+</section>
+
+    <!-- Scene 4 -->
+    <section
+      class="scene scene-four"
+      data-scene="3"
+    >
+      <div class="question-layout">
+        <p class="scene-label">
+        </p>
+
+        <h2 class="scene-title">
+          Will you save August 1 for me?
+        </h2>
+
+        <div class="choice-row">
+          <button
+            class="choice-button accept-button"
+            id="acceptButton"
+            type="button"
+          >
+            YESS!!! 
+          </button>
+
+          <button
+            class="choice-button mystery-button"
+            id="mysteryButton"
+            type="button"
+          >
+            Ano verdict mo, bebii? 👀
+          </button>
+        </div>
+
+        <p
+          class="secret-message"
+          id="secretMessage"
+        >
+          Message mee
+        </p>
+      </div>
+    </section>
+
+    <!-- Scene 5 -->
+    <section
+      class="scene scene-five"
+      data-scene="4"
+    >
+      <div class="light-ring"></div>
+
+      <div class="final-layout">
+        <span class="final-heart">💗</span>
+
+
+
+        <h1 class="scene-title">
+          Nag yes si bebiii
+        </h1>
+
+        <p>
+          August 1 ahh
+          <br>
+          <i>Just show up and ako na ang bahala. Love youuu🤭</i>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const scenes = [...document.querySelectorAll(".scene")];
+
+    const acceptButton =
+      document.getElementById("acceptButton");
+
+    const mysteryButton =
+      document.getElementById("mysteryButton");
+
+    const secretMessage =
+      document.getElementById("secretMessage");
+
+    let currentScene = 0;
+    let transitioning = false;
+
+    const sceneLockDurations = [
+      1400,
+      1600,
+      3900,
+      1500,
+      1200
+    ];
+
+    function goToScene(nextScene) {
+      if (
+        transitioning ||
+        nextScene <= currentScene ||
+        nextScene >= scenes.length
+      ) {
+        return;
+      }
+
+      transitioning = true;
+
+      const current = scenes[currentScene];
+      const next = scenes[nextScene];
+
+      current.classList.add("leaving");
+      current.classList.remove("clickable");
+
+      setTimeout(() => {
+        current.classList.remove("active", "leaving", "exit");
+
+        next.classList.remove("active", "leaving", "exit");
+        void next.offsetWidth;
+        next.classList.add("active");
+
+        currentScene = nextScene;
+
+        if (currentScene === 4) {
+          createConfetti();
+        }
+
+        const lockDuration =
+          sceneLockDurations[currentScene] ?? 1200;
+
+        setTimeout(() => {
+          transitioning = false;
+        }, lockDuration);
+      }, 450);
+    }
+
+    scenes.forEach((scene, index) => {
+      scene.addEventListener("click", (event) => {
+        if (
+          index !== currentScene ||
+          event.target.closest("button")
+        ) {
+          return;
+        }
+
+        if (index < 3) {
+          goToScene(index + 1);
+        }
+      });
+    });
+
+    acceptButton.addEventListener("click", () => {
+      goToScene(4);
+    });
+
+    mysteryButton.addEventListener("click", () => {
+      secretMessage.classList.add("show");
+
+      mysteryButton.textContent =
+        "Ano ang sagot mo, bebii? 😏";
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const navigationKeys = [
+        "Enter",
+        " ",
+        "ArrowRight"
+      ];
+
+      if (
+        navigationKeys.includes(event.key) &&
+        currentScene < 3
+      ) {
+        event.preventDefault();
+        goToScene(currentScene + 1);
+      }
+    });
+
+    function createConfetti() {
+      const symbols = [
+        "💗",
+        "💕",
+        "💖",
+        "🌷",
+        "✨"
+      ];
+
+      for (let i = 0; i < 48; i++) {
+        const confetti =
+          document.createElement("span");
+
+        confetti.className = "confetti";
+
+        confetti.textContent =
+          symbols[
+            Math.floor(Math.random() * symbols.length)
+          ];
+
+        confetti.style.left =
+          `${Math.random() * 100}vw`;
+
+        confetti.style.fontSize =
+          `${13 + Math.random() * 20}px`;
+
+        confetti.style.animationDuration =
+          `${3 + Math.random() * 2.5}s`;
+
+        confetti.style.animationDelay =
+          `${Math.random() * 0.8}s`;
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 6500);
+      }
+    }
+  </script>
+</body>
+</html>
